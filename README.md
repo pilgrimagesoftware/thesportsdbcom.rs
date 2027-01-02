@@ -16,6 +16,52 @@ Add this to your `Cargo.toml`:
 thesportsdbcom = "0.1"
 ```
 
+You always pass the API key to the client; the crate never reads the environment.
+`123` is TheSportsDB's public free key.
+
+```rust,no_run
+use thesportsdbcom::{
+    models::{Event, League},
+    Client,
+};
+
+# async fn run() -> Result<(), thesportsdbcom::Error> {
+let client = Client::new("123")?;
+
+for league in League::list(&client).await? {
+    println!("{}: {:?}", league.id_league, league.league);
+}
+
+// English Premier League
+for event in Event::season(&client, 4328, "2023-2024").await? {
+    println!("{:?} {:?}-{:?}", event.event, event.home_score, event.away_score);
+}
+# Ok(())
+# }
+```
+
+Run it inside an async runtime such as [Tokio](https://tokio.rs).
+
+## Feature flags
+
+| Feature | Default | Provides |
+|---------|---------|----------|
+| `http-client` | yes | `Client`, `Error` and the network methods (`reqwest`) |
+
+With `default-features = false` you get only the models and their `serde` implementations.
+
+## API key tiers
+
+| | Free (`123`) | Premium |
+|---|---|---|
+| Requests per minute | 30 | 100 |
+| Result size | Truncated, often 1 to 10 records | Larger |
+| `LiveScore` (v2 API) | No | Yes |
+
+Team search on the free key only finds "Arsenal". League tables cover featured soccer
+leagues only. A `429` response returns `Error::RateLimited`; wait a minute before retrying.
+See the [vendor documentation](https://www.thesportsdb.com/documentation) for per-endpoint limits.
+
 ## Change log
 
 [CHANGELOG](CHANGELOG.md)

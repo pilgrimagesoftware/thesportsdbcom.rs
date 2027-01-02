@@ -8,11 +8,11 @@ license = "MIT"
 readme = "README.md"
 repository = "https://github.com/pilgrimagesoftware/thesportsdbcom.rs"
 documentation = "https://docs.rs/thesportsdbcom"
-homepage = "https://github.com/pilgrimagesoftware/thesportsdbcom.rs"
 keywords = ["thesportsdb", "sports", "football", "soccer"]
 categories = ["api-bindings"]
 authors = ["Paul Schifferer <paul@schifferers.net>"]
 exclude = [
+    "openspec/*",
     "*.orig",
     ".github/*",
     ".gitignore",
@@ -20,4 +20,19 @@ exclude = [
     ".cargo_vcs_info.json",
 ]
 
+[features]
+default = ["http-client"]
+http-client = ["dep:reqwest", "dep:serde_json", "dep:thiserror", "dep:url"]
+
 [dependencies]
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+reqwest = { version = "0.13", optional = true }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", optional = true }
+thiserror = { version = "2.0", optional = true }
+url = { version = "2.5", optional = true }
+
+[dev-dependencies]
+serde_json = "1.0"
+tokio = { version = "1", features = ["macros", "rt"] }
+wiremock = "0.6"

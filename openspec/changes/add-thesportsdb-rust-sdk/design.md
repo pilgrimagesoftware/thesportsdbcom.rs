@@ -34,5 +34,11 @@
 
 ## Open Questions
 
-- Does the project have (or need to acquire) a paid TheSportsDB API key for CI/integration testing, or should CI run exclusively against the free test key with paid-only endpoints skipped?
-- Should the client expose a way to swap the API key at runtime (e.g., if a caller wants to upgrade from the free test key to a paid key without reconstructing the client), or is a new `Client` instance per key sufficient? Default to the latter unless a concrete caller need emerges.
+Resolved on 2027-01-01 against the [vendor documentation](https://www.thesportsdb.com/documentation) and live requests:
+
+- The free test key is `123`. The old key `3` is disabled and returns an error.
+- Free keys get 30 requests per minute, premium 100. Breaching the limit returns `429`.
+- Free keys can call every v1 endpoint this crate uses, with truncated results (for example, team search only finds "Arsenal").
+- Livescore is premium only and exists only in the v2 API (`/api/v2/json/livescore/{sport}`, key in the `X-API-KEY` header).
+- CI needs no key: tests run against a local mock server and captured fixtures. The livescore fixture is the vendor's OpenAPI example, not a captured response.
+- One `Client` per key; there is no runtime key swap.
