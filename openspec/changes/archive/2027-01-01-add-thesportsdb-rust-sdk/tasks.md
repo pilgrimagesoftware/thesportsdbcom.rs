@@ -43,7 +43,7 @@
 
 - [x] 7.1 Write README usage examples for at least one reference resource (e.g. leagues) and one event resource (e.g. season events), including how to supply an API key
 - [x] 7.2 Document the `http-client` feature gate and the free-vs-paid key tiers in README
-- [ ] 7.3 Cut an initial `0.0.x` release via the `prepare-release` workflow and tag per `docs/git-flow.md`
+- [x] 7.3 Cut an initial `0.0.x` release via the `prepare-release` workflow and tag per `docs/git-flow.md` (released as `v0.1.0`)
 
 ## 8. Meta-repo integration
 
